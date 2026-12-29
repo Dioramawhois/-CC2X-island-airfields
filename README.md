@@ -90,19 +90,11 @@ far-distance approach. Remote equipment input is disabled.
 
 ## Developer build
 
-Use the matching verified development equipment SDK, pinned Zig 0.15.2 and real Lua 5.3 syntax checker.
-
-```text
-python package_lua.py --sdk SDK --game GAME --luac LUAC --output NEW-ABSOLUTE-DIRECTORY
-python -m unittest discover -s native/tests -p test_*.py
-python native/tests/run_lua_test.py --sdk SDK --zig ZIG
-python native/tests/run_revolution_ui_test.py --sdk SDK --zig ZIG
-python native/tests/run_addon_delivery_test.py --sdk SDK --zig ZIG --game GAME --revolution REVOLUTION_1_6_19 --revolution REVOLUTION_1_6_20
-```
-
-Profile authoring reads legitimate local sources and ships only hashes and owned
-insertions. It never executes Revolution Lua or writes to game/Workshop files.
-Historical native/Wasm and whole-screen patches are engineering references.
+See the [development guide](docs/DEVELOPMENT.md) for the Lua package, source
+layout and validation commands. [Profile authoring](docs/REVOLUTION_COMPATIBILITY.md)
+uses legitimate local screens and ships only hashes and owned edits. It never
+executes Revolution Lua or writes to installed game/Workshop files.
+The [native and Wasm history](docs/NATIVE_HISTORY.md) is not part of the player package.
 
 ## License
 

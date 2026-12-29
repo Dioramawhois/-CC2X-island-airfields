@@ -1,9 +1,10 @@
-# Airfield controls: 2.2.0 candidate
+# Airfield controls: 2.2.x
 
-Status: client beta 5 approved by the owner for release after its graphical
-ordinary-host trial on 2026-11-06. Three-arrival save/reload and free equipment
-changes were explicitly confirmed in beta 4; the flight policy and SDK bytes
-are unchanged. Remote-client and dedicated-server acceptance remain absent.
+This contract describes 2.2.2-client-beta.1. The owner approved the 2.2.2 landing
+marker candidate after an ordinary-host run on 2026-11-08; see the
+[live acceptance record](verification/LIVE-ACCEPTANCE-2.2.2.json). Earlier 2.2.0
+betas separately confirmed three-arrival save/reload, free equipment changes
+and the graphical editor. Remote clients and dedicated servers remain unverified.
 This document supersedes the 2.1.x automatic first-waypoint landing UI.
 
 ## Player flow
@@ -31,7 +32,7 @@ reads the current native aircraft, including when the screen uses a Revolution
 proxy; it does not change the native parent, visibility or docking state.
 The native holomap background is outside this vehicle-control display fix.
 
-The pending occupancy readout uses a fixed 2x2 grid matching bays 1-2 / 3-4.
+The occupancy readout uses a fixed 2x2 grid matching bays 1-2 / 3-4.
 Each occupied bay has an owned 6x6 dark-grey model glyph; empty bays remain
 empty instead of shifting other aircraft. The whole grid is 14x14 pixels, or
 15x15 with its black edge, normally to the left of the airfield marker. Hovering
@@ -133,12 +134,12 @@ The map/holomap show QUEUE/HOLD/LAND/TAXI, a dashed link to the field and an arr
 count. Hovering an assigned aircraft names its destination. These survive a fresh
 screen state through host metadata rather than requiring another click.
 
-In the pending route fix, dragging an existing waypoint onto the airfield replaces
-that waypoint and its suffix with terminal landing, preserving every earlier
-waypoint and its attack instructions. Dropping the aircraft itself appends
-landing after its existing route. The host registers this as ROUTE and leaves
-the earlier orders under native control. It begins landing only when that typed
-waypoint becomes first. A cyclic or indefinite earlier order is not bypassed.
+Dropping the aircraft itself replaces its route and current attack target with
+an immediate landing order. Dropping a route point replaces only that point and
+its suffix with a terminal landing order, preserving earlier points and their
+attack orders. The host publishes ROUTE while those earlier orders remain under
+native control. Landing begins only when its typed waypoint is first; a cyclic
+or indefinite earlier order is not bypassed.
 
 Loadout uses the existing host-local mailbox:
 
@@ -171,7 +172,9 @@ artifact, at x1 time. Retain a save backup and the existing published installati
    Check the control map and holomap at several zoom levels, including Revolution;
    the hub must still open production. Record CPU-preview latency from the log.
 2. Place and drag ordinary aircraft/group waypoints across the island. None should
-   become a landing order. Click and drag explicit landing actions separately.
+   become a landing order. Drop the aircraft itself on the icon to replace its
+   route, then repeat by dropping the final waypoint to preserve earlier orders.
+   Check the icon nose/edge and confirm the terminal waypoint stays on the icon.
 3. Confirm exactly four bays, occupied/empty state and selection of a specific bay.
    Inspect 128x128, 256x128 and 256x256 monitors: labels must fit their controls, selection
    must remain clear, and the last hardpoint/weapon page must be reachable.

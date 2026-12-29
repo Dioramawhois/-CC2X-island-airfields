@@ -5,7 +5,9 @@ For Revolution, subscribe to its [original Workshop item](https://steamcommunity
 and enable **both Revolution and Island Airfields**. No combined repack or file
 replacement is required. The addon contains no Revolution files.
 
-Windows / reviewed CC2 1.5.18-r2 client. Requires **CC2X SDK 0.9.0-dev preview**.
+Windows / reviewed CC2 1.5.18-r2 client. Keep an existing compatible **CC2X SDK**
+for 2.2.2; this mod update does not require replacing the DLL. Refitting needs
+the equipment API introduced in SDK 0.9.0-dev; SDK 0.8.1 cannot refit aircraft.
 
 ![Subscribe to both items, install the SDK DLL with the game closed, enable the mod and restart.](images/03-installation-flow.png)
 
@@ -26,7 +28,8 @@ steamapps/workshop/content/1489630/3833014670/content
 
 ![Explorer showing dinput8.dll in the SDK Workshop content folder.](images/01-sdk-file.png)
 
-Copy **dinput8.dll**. You can also [download that file from the exact SDK release](https://github.com/Dioramawhois/Carrier-Command-2-extender/releases/download/0.9.0-dev/dinput8.dll).
+Use **dinput8.dll** from the compatible SDK release you are installing. For a
+first installation, use the currently published SDK linked above.
 
 ## 3. Open the game folder
 
@@ -42,9 +45,8 @@ Carrier Command 2/
 ![Explorer showing dinput8.dll beside carrier_command.exe.](images/02-game-folder.png)
 
 The screenshots illustrate file names and placement; Windows language, dates and
-your Steam library location may differ. Use the SDK 0.9.0-dev download linked above.
-Keep a backup of an older identified CC2X runtime; check compatibility before
-replacing a different loader.
+your Steam library location may differ. Keep a backup of an older identified
+CC2X runtime; check compatibility before replacing a different loader.
 
 ## 4. Enable the mod
 
@@ -59,10 +61,10 @@ The new mod contains Lua/content. It does not need a separate
 installed Island Airfields DLL out of its loading location. Keep the shared SDK
 and unrelated plugins. Enable one Island Airfields copy at a time.
 
-ModLoader must explicitly support this exact SDK 0.9.0-dev runtime for automatic
-installation. Until your build supports it, use the manual route above. The
-reviewed stock/Revolution screens use checked in-memory edits. Other screen
-versions are skipped and logged; they require a reviewed compatibility profile.
+Automatic installation requires a ModLoader build that explicitly supports the
+SDK binary being installed. Otherwise, use the manual steps above. Unknown
+screen versions are skipped and logged; they require a reviewed compatibility
+profile.
 
 ## First check
 

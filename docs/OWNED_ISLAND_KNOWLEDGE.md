@@ -1,11 +1,13 @@
 # Owned island airfield knowledge
 
-Owned infrastructure is known before approaching an island. Both map screens
-use the stock map difficulty metadata when the local airfield controller has
-not been streamed. Difficulty 1 requests zero runways; levels 2 through 4
-request one. Confirmed live/saved controller data takes precedence. This rule
-does not reveal enemy infrastructure, indicate occupancy or negotiate remote
-host support. Markers retain their normal team colour.
+The stock map difficulty metadata can indicate whether an owned island was
+generated with a runway before its controller streams. Difficulty 1 requests
+zero runways; levels 2 through 4 request one. The live/saved controller count
+is authoritative when available. This metadata gives neither coordinates nor
+occupancy, does not reveal enemy infrastructure and does not establish remote
+host support. The [current map UI](AIRFIELD_UI_2_2.md#data-and-command-contract)
+uses live snapshots, cached positions or a successful SDK placement preview
+for exact markers; it does not place an airfield marker at the island centre.
 
 This is the checked generation rule of the supported client, not a discovery
 mechanic or an assumption that every owned island has an airfield. The package
