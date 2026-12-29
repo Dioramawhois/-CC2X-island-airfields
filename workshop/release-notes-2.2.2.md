@@ -1,41 +1,15 @@
 # Island Airfields 2.2.2 client beta 1
 
-Drag the final route point onto an airfield to land after the preceding movement
-and attack orders. The landing waypoint and route line now attach to the actual
-airfield icon instead of the island centre. The complete silhouette and its black
-edge accept drops, including the nose.
+This update fixes where landing routes end: the landing marker now attaches to the airfield icon, not the island centre. Drop a landing onto the icon's full outline, including the nose.
 
-🛬 **Landing and route handling**
+- **Land now:** drag the aircraft onto the airfield. This replaces its route.
+- **Land after other orders:** drag the last route point onto the airfield. Earlier movement and attack orders remain.
+- **Manage parked aircraft:** open the airfield to see its four hangar bays, change loadouts and launch aircraft.
 
-- Preserve earlier waypoints and their attack orders. Landing begins when its
-  explicit waypoint reaches the head of the route; future arrivals show ROUTE.
-- Restore future landing orders after save/reload.
-- Keep aircraft-body dragging as a new landing order that replaces the old route.
-- Resolve the field under the pointer at release using current marker geometry.
-- Preserve native map updates and dragging if parked-aircraft inspection fails.
+Future landing orders show as ROUTE until the aircraft reaches them and return after a save/load. Parked aircraft no longer appear in the active vehicle list. The bay grid shows occupied spaces; landing aircraft remain visible.
 
-✈️ **Parked aircraft**
+No new SDK DLL is needed if you already have a compatible installation. Refitting requires the CC2X equipment API introduced in 0.9.0-dev; SDK 0.8.1 cannot change aircraft loadouts. See the [installation guide](installation/README.md).
 
-Small dark-grey model silhouettes show occupied bays in a fixed 2x2 grid beside
-the airfield. Empty bays keep their positions; hovering names the model. Queue
-reservations, taxiing/departing aircraft and stale unloaded data do not appear
-as parked aircraft. All four bays retain graphical loadout and launch controls.
+Compatible with stock CC2 and original Revolution 1.6-19/1.6-20. Exact airfield markers on islands that have never appeared in the game may require moving closer. Remote clients and dedicated servers are unverified.
 
-**No new SDK DLL is required.** Keep an existing compatible SDK. Aircraft refitting
-still requires the equipment API introduced in SDK 0.9.0-dev; SDK 0.8.1 cannot refit
-aircraft. For a first installation, subscribe to [CC2X SDK](https://steamcommunity.com/sharedfiles/filedetails/?id=3833014670)
-and use [CC2 ModLoader](https://github.com/Dioramawhois/CC2-ModLoader/releases/tag/latest-beta),
-or install the SDK DLL manually with the game closed.
-
-On 2026-11-08, the owner accepted this candidate in an ordinary combined
-CC2 ModLoader run with eight enabled mods and the existing SDK 0.11 runtime,
-then authorized release. Owned Lua, SDK and screen-delivery checks provide
-separate offline regression evidence. Remote clients and dedicated servers
-remain unverified. Never-streamed airfield markers may still require an approach;
-native far-distance approach behavior is not universally fixed.
-
-Separate addon for stock CC2 and original Revolution 1.6-19/1.6-20. No Revolution
-files, complete game screens or private gameplay DLLs are included.
-
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3826940003)
-· [Release, source and checksums](https://github.com/Dioramawhois/-CC2X-island-airfields/releases/tag/v2.2.2-client-beta.1)
+[Русские заметки версии](release-notes-2.2.2.ru.md) · [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3826940003) · [Download and source](https://github.com/Dioramawhois/-CC2X-island-airfields/releases/tag/v2.2.2-client-beta.1)

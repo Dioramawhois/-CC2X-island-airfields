@@ -1,15 +1,8 @@
-[h1]Island Airfields 2.2.2 - Landing Waypoint Fix[/h1]
-Drag the final route point onto an airfield to queue landing after your earlier movement and attacks. Its marker and route line now attach to the actual airfield icon instead of the island centre.
+[h1]Island Airfields 2.2.2[/h1]
+Drag an aircraft onto an airfield to replace its route with a landing. Drag the final waypoint to land after earlier movement or attacks. The landing marker now points to the airfield, not the island centre. Parked aircraft appear at the airfield's four bays; refit and launch them from there.
 
-[list]
-[*]Accept drops on the complete airfield silhouette and black edge, including its nose.
-[*]Preserve earlier waypoints and their attack orders. Start landing when the landing point reaches the head of the route; saved future arrivals show ROUTE.
-[*]Keep aircraft-body dragging as a new landing order that replaces the previous route. Resolve the destination at release, even if the pointer moved since the last frame.
-[*]Keep native map updates and dragging available if parked-aircraft inspection fails.
-[*]Show parked aircraft as small dark-grey model silhouettes in a fixed 2x2 bay grid beside the airfield.
-[/list]
-[b]No new SDK DLL is required.[/b] Keep an existing compatible equipment-capable SDK. Stock CC2 and Revolution 1.6-19/1.6-20 remain supported.
+[url=https://github.com/Dioramawhois/-CC2X-island-airfields/blob/main/workshop/release-notes-2.2.2.ru.md]Заметки версии на русском[/url] · [url=https://github.com/Dioramawhois/-CC2X-island-airfields/blob/main/workshop/installation/README-ru.md]Инструкция на русском[/url]
 
-The owner accepted this candidate in an ordinary combined CC2 ModLoader run with eight enabled mods. Remote clients, dedicated servers and never-streamed marker discovery remain unverified.
+No new SDK DLL is needed if you already have a compatible runtime. Refitting requires the CC2X equipment API introduced in SDK 0.9.0-dev; SDK 0.8.1 cannot refit. Compatible with stock CC2 and Revolution 1.6-19/1.6-20.
 
-[url=https://github.com/Dioramawhois/-CC2X-island-airfields/releases/tag/v2.2.2-client-beta.1]Download, source and checksums[/url]
+[url=https://github.com/Dioramawhois/-CC2X-island-airfields/releases/tag/v2.2.2-client-beta.1]Download and release notes[/url]

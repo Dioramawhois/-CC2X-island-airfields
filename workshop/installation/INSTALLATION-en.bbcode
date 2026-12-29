@@ -1,52 +1,27 @@
-[h1]Installation - Island Airfields 2.2[/h1]
+[h1]Install Island Airfields[/h1]
 
-For Revolution 1.6-19 or 1.6-20, subscribe to [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3460002110]the original Revolution mod[/url] and enable [b]both Revolution and Island Airfields[/b]. Island Airfields is a separate addon and includes no Revolution files. Without Revolution, enable Island Airfields normally.
-Windows / reviewed Carrier Command 2 1.5.18-r2 client. Keep an existing compatible CC2X SDK for 2.2.2; no DLL replacement is required for this mod update. Refitting needs the equipment API introduced in SDK 0.9.0-dev; SDK 0.8.1 cannot refit aircraft.
+Compatible with Windows Carrier Command 2 [b]1.5.18-r2[/b] and the original Revolution [b]1.6-19/1.6-20[/b]. If you use Revolution, enable both Revolution and Island Airfields.
 
-[url=https://github.com/Dioramawhois/-CC2X-island-airfields/blob/main/workshop/installation/README.md]Illustrated guide: screenshots and installation diagram[/url]
+[url=https://github.com/Dioramawhois/-CC2X-island-airfields/blob/main/workshop/installation/README.md]English illustrated installation guide[/url] · [url=https://github.com/Dioramawhois/-CC2X-island-airfields/blob/main/workshop/installation/README-ru.md]Инструкция на русском[/url]
 
-[h2]1. Subscribe to both items[/h2]
-[list]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3826940003]Island Airfields[/url] - the gameplay mod.
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3833014670]CC2X SDK[/url] - the shared runtime.
-[/list]
-Wait for Steam to finish downloading both. Subscribing downloads the SDK; the DLL still needs to be installed once.
+[h2]First install of CC2X?[/h2]
+If you already use a compatible CC2X runtime, keep it: this 2.2.2 update needs no new DLL.
 
-[h2]2. Close the game and find the SDK DLL[/h2]
-Open this folder inside your Steam library:
-[code]steamapps/workshop/content/1489630/3833014670/content[/code]
-Copy [b]dinput8.dll[/b].
-[url=https://github.com/Dioramawhois/-CC2X-island-airfields/blob/main/workshop/installation/images/01-sdk-file.png]Screenshot 1: the SDK DLL[/url]
+[olist]
+[*]In Steam, subscribe to [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3826940003]Island Airfields[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3833014670]CC2X SDK[/url]. Wait for both to download.
+[*]Close the game. In your Steam library, open [b]steamapps/workshop/content/1489630/3833014670/content[/b] and copy [b]dinput8.dll[/b].
+[*]In Steam, choose [b]Library > Carrier Command 2 > Manage > Browse local files[/b]. Paste [b]dinput8.dll[/b] next to [b]carrier_command.exe[/b].
+[*]Launch the game, enable Island Airfields under [b]Mods[/b] and restart. For Revolution, also enable the original Revolution mod.
+[/olist]
 
-For a first installation, use the currently published SDK linked above.
+[img]https://github.com/Dioramawhois/-CC2X-island-airfields/raw/main/workshop/installation/images/03-installation-flow.png[/img]
 
-[h2]3. Put it beside the game executable[/h2]
-In Steam: [b]Library > Carrier Command 2 > gear icon > Manage > Browse local files[/b].
-Copy the DLL itself into that folder:
-[code]Carrier Command 2/
-    carrier_command.exe
-    dinput8.dll[/code]
-Both files belong in the same folder. Keep a backup of an older identified CC2X runtime; check compatibility before replacing a different loader.
-[url=https://github.com/Dioramawhois/-CC2X-island-airfields/blob/main/workshop/installation/images/02-game-folder.png]Screenshot 2: the game folder[/url]
+Do not replace an unidentified DLL loader. Steam does not update a DLL copied manually to the game folder.
 
-[h2]4. Enable the mod[/h2]
-Start the game, open [b]Mods[/b], enable [b]Island Airfields[/b], then restart.
-After future SDK updates, repeat the DLL copy with the game closed. Steam does not update a manually copied DLL automatically.
+[h2]Quick start[/h2]
+On the vehicle-control map, drag an aircraft onto the airfield icon to replace its route with a landing order. To land after movement or attacks, drag the final waypoint instead. Open the airfield, select a parked aircraft in one of four bays, change its loadout and press [b]Launch[/b] to choose its destination. Refitting is free; new attachments start with full ammunition.
 
-[h2]Installation at a glance[/h2]
-[code]Subscribe: Island Airfields + CC2X SDK
-                    |
-                    v
-Close game -> copy SDK DLL beside carrier_command.exe
-                    |
-                    v
-Start game -> Mods -> enable Island Airfields -> restart[/code]
-[url=https://github.com/Dioramawhois/-CC2X-island-airfields/blob/main/workshop/installation/images/03-installation-flow.png]View the installation diagram[/url]
-
-[h2]Updating an older setup[/h2]
-The new version uses Lua/content and does not need a separate cc2x_island_airfields.dll. With the game closed, take only an older manually installed Island Airfields DLL out of its loading location, if you installed one. Keep the shared SDK and unrelated plugins. Enable one Island Airfields copy at a time.
-
-Automatic installation requires a ModLoader build that explicitly supports the SDK binary being installed. Otherwise, use the manual steps above. Unknown screen versions are skipped and logged; they require a reviewed compatibility profile.
+Aircraft refitting requires the CC2X equipment API introduced in version [b]0.9.0-dev[/b]. SDK 0.8.1 cannot refit.
 
 [h2]First check[/h2]
 [list]

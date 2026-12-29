@@ -1,49 +1,24 @@
-[h1]Island Airfields 2.2.2 - Landing Waypoint Fix[/h1]
-Land, refit and launch aircraft from owned island airfields. Separate addon for stock CC2 and Revolution 1.6-19/1.6-20.
+[h1]Island Airfields 2.2.2[/h1]
+Give your captured islands an airfield: land aircraft, change their loadouts and send them back into action. Compatible with stock Carrier Command 2 and the original Revolution 1.6-19/1.6-20.
 
-[h2]🛬 Landing routes attach to the airfield[/h2]
-Drag the final route point onto the airfield icon to queue landing after movement or attacks. Earlier points and their attack orders remain. The landing waypoint and route line now attach to the actual airfield icon instead of the island centre. Drops work across the complete visible aircraft silhouette and black edge, including the nose.
+[url=https://github.com/Dioramawhois/-CC2X-island-airfields/blob/main/README.ru.md]Русская инструкция[/url] · [url=https://github.com/Dioramawhois/-CC2X-island-airfields/blob/main/workshop/release-notes-2.2.2.ru.md]Заметки версии на русском[/url]
 
-Landing starts when its explicit waypoint reaches the head of the route. Future arrivals show ROUTE until then and survive save/reload. The destination is resolved at release using the current marker geometry. Dragging the aircraft itself onto the airfield keeps the established replacement action: it clears the previous route and issues a new landing order.
+[h2]🛬 Land now or finish your route with a landing[/h2]
+Drag the aircraft onto the airfield icon to replace its route with a landing order. To land after earlier movement or attacks, drag the final route point instead. Earlier orders stay in place. The landing marker now points to the airfield, not the island centre.
 
-[h2]Parked aircraft belong in the airfield[/h2]
-After completing landing, island aircraft no longer appear as active aircraft on the vehicle-control map. Open the airfield icon to find them in their four hangar bays, change equipment and launch them again. Landing queues remain visible; aircraft reappear when launch begins. Revolution aircraft sidebars, unit walls, pointer targeting and box selection follow the same parking check. The native holomap background is unchanged.
+[h2]✈️ Four bays, free refitting[/h2]
+Click the airfield, choose a parked aircraft from one of its four bays, then click a hardpoint on the aircraft diagram and select compatible equipment. New attachments start with full ammunition. Refitting is free.
 
-Small dark-grey model silhouettes beside the marker show occupied bays in a fixed 2x2 grid. Empty bays retain their positions; hovering names the model. Queue reservations, taxiing/departing aircraft and stale unloaded data do not appear as parked aircraft. An inspection failure preserves native map updates and dragging.
+Press [b]Launch[/b] and choose a destination. Parked aircraft move to the airfield bays; queued arrivals remain visible on the map. Landing orders can be saved and loaded.
 
-[b]No additional SDK DLL update is required for this fix if your current installation already supports graphical refitting.[/b]
+[h2]Install[/h2]
+Subscribe to Island Airfields and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3833014670]CC2X SDK[/url]. Keep an existing compatible SDK for this update. For a first installation, close the game and copy the SDK's [b]content/dinput8.dll[/b] beside [b]carrier_command.exe[/b]. Enable Island Airfields in [b]Mods[/b] and restart.
 
-[h2]Four bays, direct aircraft selection[/h2]
-Click the airfield icon, then a parked aircraft in one of its [b]four numbered hangar bays[/b]. Its loadout opens directly using the [b]same graphical aircraft/hardpoint widget as the carrier[/b]. Select a point on the aircraft picture and choose compatible equipment by its icon. The focused option has a readable name; fitted equipment is marked. Back returns to the aircraft, then to the airfield.
+With Revolution, enable [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3460002110]the original Revolution[/url] too. Do not combine or replace the mods' files. Aircraft refitting requires the CC2X equipment API introduced in SDK 0.9.0-dev; SDK 0.8.1 cannot refit.
 
-The separate [b]Launch[/b] button is at the bottom of the aircraft editor. Press it, then click a destination on the map. Empty/busy bays cannot launch or create aircraft. Commands stay bound to the selected aircraft, even if another aircraft later occupies its bay.
+[img]https://github.com/Dioramawhois/-CC2X-island-airfields/raw/main/workshop/installation/images/03-installation-flow.png[/img]
 
-[h2]Equipment changes are free for now[/h2]
-Replace or clear compatible attachments. Newly fitted attachments start full. No island, warehouse, carrier or barge stock is consumed or refunded. Paid resource accounting is a separate future task. The editor does not create aircraft or change chassis. Pending changes block another refit or launch.
+[h2]Good to know[/h2]
+Exact markers for islands that have never appeared in the game may require moving closer. Remote clients and dedicated servers are unverified; remote refits are disabled. This addon includes no Revolution files, full game screens or private gameplay DLL.
 
-[h2]Explicit landing on the map[/h2]
-[b]Drag an airborne aircraft or its final route point onto the airfield icon on the vehicle-control map.[/b] There is no landing button or landing list in the airfield window. Ordinary ground waypoints remain movement orders, even beside a runway or at a distant map zoom.
-
-Airfield and hub markers are separate. The airfield uses its actual facility position when available, with team colour, black edge and hover style matching the hub. The hub retains production actions.
-
-[h2]Visible queues and saved landing orders[/h2]
-Assigned aircraft show dashed connections and QUEUE/HOLD/LAND/TAXI labels. Arrival counts appear beside the airfield and in its window; hover an assigned aircraft to see its destination. Several arrivals share the runway rather than losing their tasks while waiting.
-
-Landing targets remain in native saved data. The host restores arrivals after loading and repairs missing queue entries. Deferred explicit orders survive while waiting for island data. New movement or route cancellation clears the task. Older active saves can recover from saved hangar reservations; if both target and reservation are absent, the mod does not guess a destination.
-
-[h2]Install or update[/h2]
-[olist]
-[*]Subscribe to Island Airfields and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3833014670]CC2X SDK[/url]. Wait for Steam to finish downloading both.
-[*]Close the game. For a first installation, install the current [b]CC2X SDK[/b] by copying its [b]content/dinput8.dll[/b] beside [b]carrier_command.exe[/b]. Keep a backup of an identified older CC2X runtime; check compatibility before replacing another loader.
-[*]Enable Island Airfields and restart. With Revolution, enable [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3460002110]original Revolution[/url] too.
-[/olist]
-[b]SDK 0.8.1 cannot refit equipment.[/b] Aircraft refitting requires the equipment API introduced in SDK 0.9.0-dev. Existing compatible SDK installations can be kept for this landing-order update. For first installation and later SDK updates, we recommend [url=https://github.com/Dioramawhois/CC2-ModLoader/releases/tag/latest-beta]CC2 ModLoader[/url], which installs supported SDK versions. Workshop downloads alone do not replace manually installed DLLs.
-[url=https://github.com/Dioramawhois/Carrier-Command-2-extender/releases]SDK releases, source and checksums[/url]
-[url=https://github.com/Dioramawhois/-CC2X-island-airfields/releases/tag/v2.2.2-client-beta.1]Island Airfields release and source[/url]
-
-[h2]Client beta scope[/h2]
-Windows, reviewed CC2 1.5.18-r2 and stock/Revolution 1.6-19/1.6-20 screen profiles. On 2026-11-08, the owner accepted this candidate in an ordinary combined CC2 ModLoader run with eight enabled mods and the existing SDK 0.11 runtime, then authorized release. Earlier owner checks confirmed three-arrival save/reload, equipment changes and the graphical aircraft editor. Real-Lua UI/flight/queue and packaging checks provide separate offline regression evidence.
-
-[b]Known limitation:[/b] exact markers for never-streamed islands may still need an approach; the experimental distant-position API currently refuses unavailable tile definitions. Far-distance native approach behavior is not universally fixed. Remote clients, dedicated servers and broader terrain/physics coverage remain unverified. Remote equipment input is disabled.
-
-No Revolution files, complete game screens or private gameplay DLL are included. Owned code is GPL-3.0-or-later; Revolution remains a separate third-party mod. Include game/SDK versions, enabled mods, reproduction steps and cc2x.log with reports.
+[url=https://github.com/Dioramawhois/-CC2X-island-airfields/blob/main/workshop/release-notes-2.2.2.md]English release notes[/url] · [url=https://github.com/Dioramawhois/-CC2X-island-airfields/blob/main/workshop/installation/README.md]English illustrated installation[/url] · [url=https://github.com/Dioramawhois/-CC2X-island-airfields/blob/main/workshop/installation/README-ru.md]Установка на русском[/url] · [url=https://github.com/Dioramawhois/-CC2X-island-airfields/releases/tag/v2.2.2-client-beta.1]Download and source[/url]

@@ -1,23 +1,24 @@
-Island Airfields - Quick installation
+Island Airfields — установка за минуту
 
-Supported profiles: Windows Carrier Command 2 1.5.18-r2, stock or the original
-Revolution 1.6-19/1.6-20. The mod uses the shared CC2X SDK; it ships no DLL.
+Подходит для Windows Carrier Command 2 1.5.18-r2, обычной игры и оригинальной Revolution 1.6-19/1.6-20.
 
-1. Subscribe to Island Airfields (Workshop item 3826940003) and CC2X SDK
-   (Workshop item 3833014670). Keep an existing compatible SDK for 2.2.2.
-   Refitting needs the equipment API introduced in SDK 0.9.0-dev; 0.8.1 cannot refit.
-2. For a first manual installation, close the game and copy the SDK's
-   content\dinput8.dll beside carrier_command.exe. Do not overwrite an unknown
-   loader. Workshop updates do not replace a manually installed DLL.
-3. Enable Island Airfields in Mods and restart. For Revolution, enable both
-   the original Revolution mod and Island Airfields; do not merge their files.
+1. В Steam подпишитесь на Island Airfields (3826940003) и CC2X SDK
+   (3833014670). Если совместимый SDK уже установлен, обновлять его не нужно.
+2. При первой установке SDK закройте игру. Скопируйте
+   content\dinput8.dll из файлов SDK в папку рядом с carrier_command.exe.
+   Не заменяйте неизвестный DLL-загрузчик.
+3. Запустите игру и включите Island Airfields в Mods. С Revolution включите
+   обе модификации. Перезапустите игру.
 
-Drag the aircraft onto the airfield icon to replace its route with a landing
-order. To land after earlier movement or attacks, drag the final waypoint instead.
-Ordinary ground waypoints remain movement orders. Click the airfield, then a
-parked aircraft in one of its four bays to open the graphical loadout editor.
-Refitting is free. Launch at the bottom returns to the map for a destination.
+ПЕРЕВООРУЖЕНИЕ: требуется SDK с поддержкой оборудования самолётов (от
+0.9.0-dev). SDK 0.8.1 не подходит.
 
-Exact markers for never-streamed islands may still need an approach. Remote
-refitting is disabled, and remote clients and dedicated servers are unverified.
-See workshop\installation\README.md for the illustrated guide.
+ПОСАДКА: перетащите самолёт на значок аэродрома, чтобы заменить маршрут.
+Чтобы выполнить сначала атаку или перемещение, перетащите на аэродром
+последнюю точку. Посадка начнётся после выполнения предыдущих приказов.
+
+АНГАР: откройте аэродром и выберите самолёт в одной из четырёх ячеек.
+Перевооружение бесплатное. Кнопка Launch отправляет самолёт к выбранной
+на карте цели.
+
+Удалённая сетевая игра и выделенные серверы не проверены.
