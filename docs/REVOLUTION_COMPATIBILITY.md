@@ -1,7 +1,8 @@
 # Revolution compatibility: separate addon
 
-Island Airfields **2.2.0 candidate** is a separate package for the
-original **Revolution 1.6-19 or 1.6-20**, using the matching **CC2X equipment development runtime**.
+Island Airfields 2.2.x is a separate package for stock CC2 1.5.18-r2 and for
+the original **Revolution 1.6-19 or 1.6-20**. Use a compatible CC2X runtime;
+refitting requires the equipment API introduced in SDK 0.9.0-dev.
 
 Enable both mods. Island Airfields does not include, replace or redistribute
 Revolution's files. The earlier private combined-package experiment is retired;
@@ -34,8 +35,8 @@ this flight-deck display. The host flight policy is unchanged.
 
 ## Verification
 
-- Eighteen Python profile/packaging regressions pass, including rejection of whole
-  screen caches in the separate addon.
+- Python profile/packaging regressions include rejection of whole-screen caches
+  in the separate addon.
 - Real Lua executes only owned helpers and synthetic UI fixtures: markers,
   transforms, moves/routes, group/proxy handling, remote request encoding,
   parked/queued indicators and all five carrier deck states.
@@ -71,13 +72,10 @@ distinct source profiles, and refuses different edits for the same source hash.
 Original source is used only locally, never included in the Workshop payload.
 
 Revolution 1.6-20 changes only `screen_vehicle_control.lua` among those 40
-resources; the other 39 are byte-identical to 1.6-19. Its new dock-state rendering
-logic is preserved. The eight Island Airfields edits are freshly derived from
-the reviewed 1.6-20 bytes: the first insertion shifts by 99 bytes and the seven
-remaining edits shift by 81 bytes. Merely changing the 1.6-19 hash would target
-incorrect positions. All six previous stock/1.6-19 profile records are retained
-unchanged. An owned UTF-8 fixture also checks byte offsets and demonstrates why
-hash-only repinning is invalid.
+resources; the other 39 are byte-identical to 1.6-19. The generator derives the
+vehicle-control edits separately from each reviewed version and preserves
+Revolution's dock-state rendering. Merely changing a hash without regenerating
+byte offsets can target the wrong code; an owned UTF-8 fixture also checks this.
 
 Review changed screen hashes rather than silently patching unknown versions.
 The 1.6-20 checks establish offline transformation and syntax compatibility;
@@ -85,9 +83,10 @@ fresh gameplay with that version still requires a separate owner check.
 
 ## Owner check
 
-Use SDK 0.8.1, the original Revolution subscription and Island Airfields enabled
-as two separate mods. In Multiplayer > Host > Custom, check both maps and
-Revolution tools, land/service/launch a helicopter and a loaded plane, cancel an
+Use a compatible SDK with equipment support (see the [installation guide](../workshop/installation/README.md)).
+Enable the original Revolution subscription and Island Airfields as two separate
+mods. In Multiplayer > Host > Custom, check both maps and Revolution tools,
+land/refit/launch a helicopter and a loaded plane, cancel an
 approach and issue group/mixed-unit orders. Island traffic must leave the carrier
 deck display idle; real carrier arrivals/launches must retain their indications.
 Save/reload and repeat. Report the first failing step and `cc2x.log`.

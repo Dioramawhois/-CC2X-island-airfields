@@ -1,6 +1,23 @@
-# Island Airfields multiplayer development (2026-11-04)
+# Multiplayer: current support and historical notes
 
-Work is isolated in `island-airfields-network`, branch
+## Current support
+
+The host runs the flight policy. Landing uses stock typed waypoints with a
+verified receive context; this does not authenticate a peer's team or negotiate
+support with a remote host. The UI mailbox is local, not a network command
+channel. Remote equipment input is disabled.
+
+The [2.2.2 acceptance record](verification/LIVE-ACCEPTANCE-2.2.2.json) covers an
+ordinary-host run with SDK 0.11.0-dev. Remote clients and dedicated servers are
+still unverified. For current setup, see the [installation guide](../workshop/installation/README.md)
+and [developer guide](DEVELOPMENT.md).
+
+## Historical development notes (2026-11-04)
+
+The branches, SDK versions and package instructions below describe the initial
+2.0 work, not the current installation or build procedure.
+
+Work was isolated in `island-airfields-network`, branch
 `codex/multiplayer-order-safety` (base `8b6816c`), with external SDK
 `cc2x-network`, branch `codex/multiplayer-session-safety`. ModLoader, ordinary
 SDK/mod worktrees and the installed game are outside these edits.

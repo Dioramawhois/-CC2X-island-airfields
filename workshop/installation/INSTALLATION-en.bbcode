@@ -1,7 +1,7 @@
 [h1]Installation - Island Airfields 2.2[/h1]
 
 For Revolution 1.6-19 or 1.6-20, subscribe to [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3460002110]the original Revolution mod[/url] and enable [b]both Revolution and Island Airfields[/b]. Island Airfields is a separate addon and includes no Revolution files. Without Revolution, enable Island Airfields normally.
-Windows / reviewed Carrier Command 2 1.5.18-r2 client. Requires CC2X SDK 0.9.0-dev preview.
+Windows / reviewed Carrier Command 2 1.5.18-r2 client. Keep an existing compatible CC2X SDK for 2.2.2; no DLL replacement is required for this mod update. Refitting needs the equipment API introduced in SDK 0.9.0-dev; SDK 0.8.1 cannot refit aircraft.
 
 [url=https://github.com/Dioramawhois/-CC2X-island-airfields/blob/main/workshop/installation/README.md]Illustrated guide: screenshots and installation diagram[/url]
 
@@ -18,7 +18,7 @@ Open this folder inside your Steam library:
 Copy [b]dinput8.dll[/b].
 [url=https://github.com/Dioramawhois/-CC2X-island-airfields/blob/main/workshop/installation/images/01-sdk-file.png]Screenshot 1: the SDK DLL[/url]
 
-Alternatively, [url=https://github.com/Dioramawhois/Carrier-Command-2-extender/releases/download/0.9.0-dev/dinput8.dll]download the same DLL from this exact SDK release[/url].
+For a first installation, use the currently published SDK linked above.
 
 [h2]3. Put it beside the game executable[/h2]
 In Steam: [b]Library > Carrier Command 2 > gear icon > Manage > Browse local files[/b].
@@ -46,7 +46,7 @@ Start game -> Mods -> enable Island Airfields -> restart[/code]
 [h2]Updating an older setup[/h2]
 The new version uses Lua/content and does not need a separate cc2x_island_airfields.dll. With the game closed, take only an older manually installed Island Airfields DLL out of its loading location, if you installed one. Keep the shared SDK and unrelated plugins. Enable one Island Airfields copy at a time.
 
-Automatic installation through ModLoader requires a build that explicitly supports this exact SDK 0.9.0-dev runtime. Until your build supports it, use the manual route above. Other mods editing the map or vehicle-control screens require a compatible merge.
+Automatic installation requires a ModLoader build that explicitly supports the SDK binary being installed. Otherwise, use the manual steps above. Unknown screen versions are skipped and logged; they require a reviewed compatibility profile.
 
 [h2]First check[/h2]
 [list]

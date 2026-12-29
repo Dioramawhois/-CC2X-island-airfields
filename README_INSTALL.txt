@@ -1,21 +1,23 @@
-Island Airfields 2.2.0 client beta 1 - UNRELEASED TEST CANDIDATE
+Island Airfields - Quick installation
 
-Requires the matching CC2X 0.9.0-dev equipment candidate and the reviewed Windows
-CC2 1.5.18-r2 Steam client. The public SDK 0.8.1 cannot change island loadouts.
-This package is not gameplay-accepted or published. Preserve your current mod,
-runtime and save before an isolated test. Do not overwrite an unknown loader.
+Supported profiles: Windows Carrier Command 2 1.5.18-r2, stock or the original
+Revolution 1.6-19/1.6-20. The mod uses the shared CC2X SDK; it ships no DLL.
 
-The addon contains no DLL. The matching SDK runtime is distributed separately.
-Workshop subscriptions alone do not replace a manually installed runtime DLL.
-For Revolution, keep the original Revolution 1.6-19/1.6-20 enabled alongside this
-addon; it contains no Revolution files or complete original screens.
+1. Subscribe to Island Airfields (Workshop item 3826940003) and CC2X SDK
+   (Workshop item 3833014670). Keep an existing compatible SDK for 2.2.2.
+   Refitting needs the equipment API introduced in SDK 0.9.0-dev; 0.8.1 cannot refit.
+2. For a first manual installation, close the game and copy the SDK's
+   content\dinput8.dll beside carrier_command.exe. Do not overwrite an unknown
+   loader. Workshop updates do not replace a manually installed DLL.
+3. Enable Island Airfields in Mods and restart. For Revolution, enable both
+   the original Revolution mod and Island Airfields; do not merge their files.
 
-Click the separate airfield icon at the runway, select one of FOUR hangar bays,
-then choose Loadout (free) or Launch selected aircraft and a destination.
-Use Land aircraft or drag an aircraft onto the airfield icon to request landing.
-Ordinary ground waypoints remain movement orders. Empty bays cannot spawn planes.
-New compatible attachments are free and full; resource accounting is deferred.
+Drag the aircraft onto the airfield icon to replace its route with a landing
+order. To land after earlier movement or attacks, drag the final waypoint instead.
+Ordinary ground waypoints remain movement orders. Click the airfield, then a
+parked aircraft in one of its four bays to open the graphical loadout editor.
+Refitting is free. Launch at the bottom returns to the map for a destination.
 
-Runway geometry must first appear in a valid engine snapshot. Remote loadout
-commands are disabled. Fresh UI, ordinary-host, save/load and remote replication
-acceptance are pending. See docs/AIRFIELD_UI_2_2.md in the source checkout.
+Exact markers for never-streamed islands may still need an approach. Remote
+refitting is disabled, and remote clients and dedicated servers are unverified.
+See workshop\installation\README.md for the illustrated guide.

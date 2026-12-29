@@ -1,5 +1,9 @@
 # Runway entry approach: 2.1.2 client beta 1
 
+This note records the 2.1.2 flight change and its acceptance. For current map
+markers and saved orders, see the [UI contract](AIRFIELD_UI_2_2.md) and
+[landing persistence](LANDING_SAVE_RELOAD.md).
+
 The optional Island Airfields Lua policy guides a fixed-wing aircraft through
 its landing circuit after the native landing queue hands it over. An oblique
 arrival previously aimed at a point beside the runway before flying outward

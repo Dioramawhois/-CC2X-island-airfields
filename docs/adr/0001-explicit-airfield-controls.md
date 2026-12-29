@@ -1,12 +1,13 @@
 # ADR 0001: separate airfield controls and free loadout
 
-Status: implemented candidate; runtime acceptance pending.
+Status: accepted and implemented. Owner acceptance was for an ordinary host;
+remote clients and dedicated servers remain unverified.
 
 The 2.1.x helper converted a first waypoint near an island into a landing order.
 Its three-kilometre world-space radius prevented useful ground orders, and its
 hub-derived icon did not identify the actual airfield.
 
-Use explicit icon/menu landing, real runway snapshots, four bay selections and
+Use explicit drag-to-icon landing, real runway snapshots, four bay selections and
 normal destination orders for launch. Keep stock/Revolution order call sites
 unchanged. Wrap only the owned visible map interaction in the appended helper.
 Retain the corrected 2.1.2 host flight director.
